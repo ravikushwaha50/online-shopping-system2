@@ -1,0 +1,34 @@
+{% extends 'admin/admin_base.html' %}
+{% block admin_content %}
+<h2>Admin Dashboard</h2>
+<h4>Products</h4>
+<table class="table">
+  <thead><tr><th>Name</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for p in products %}
+    <tr>
+      <td>{{ p.name }}</td>
+      <td>₹{{ p.price }}</td>
+      <td>{{ p.stock }}</td>
+      <td>
+        <a href="{{ url_for('admin_edit_product', pid=p.id) }}" class="btn btn-sm btn-warning">Edit</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<h4>Recent Orders</h4>
+<table class="table">
+  <thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <td>{{ o.id }}</td>
+      <td>{{ o.customer_name }}</td>
+      <td>₹{{ o.total_amount }}</td>
+      <td>{{ o.status }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

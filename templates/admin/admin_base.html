@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <ul class="list-group">
+      <li class="list-group-item"><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+      <li class="list-group-item"><a href="{{ url_for('admin_new_product') }}">Add Product</a></li>
+      <li class="list-group-item"><a href="{{ url_for('admin_orders') }}">Orders</a></li>
+      <li class="list-group-item"><a href="{{ url_for('admin_logout') }}">Logout</a></li>
+    </ul>
+  </div>
+  <div class="col-md-9">
+    {% block admin_content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

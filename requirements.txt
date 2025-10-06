@@ -1,0 +1,5 @@
+Flask==2.2.5
+Flask-WTF==1.1.1
+Flask-SQLAlchemy==3.0.3
+WTForms==3.0.1
+pillow==10.0.0

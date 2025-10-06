@@ -1,0 +1,24 @@
+{% extends 'admin/admin_base.html' %}
+{% block admin_content %}
+<h2>{% if product %}Edit{% else %}Add{% endif %} Product</h2>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.name.label }}
+    {{ form.name(class_='form-control') }}
+  </div>
+  <div class="mb-3">
+    {{ form.description.label }}
+    {{ form.description(class_='form-control') }}
+  </div>
+  <div class="mb-3">
+    {{ form.price.label }}
+    {{ form.price(class_='form-control') }}
+  </div>
+  <div class="mb-3">
+    {{ form.stock.label }}
+    {{ form.stock(class_='form-control') }}
+  </div>
+  <button class="btn btn-success" type="submit">Save</button>
+</form>
+{% endblock %}

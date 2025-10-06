@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>All Products</h1>
+<div class="row">
+  {% for p in products %}
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <img src="/static/images/{{ p.image }}" class="card-img-top" alt="{{ p.name }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ p.name }}</h5>
+        <p class="card-text">{{ p.description[:120] }}...</p>
+        <p class="card-text">₹{{ p.price }}</p>
+        <a href="{{ url_for('product_detail', pid=p.id) }}" class="btn btn-primary">View</a>
+        <a href="{{ url_for('add_to_cart', pid=p.id) }}" class="btn btn-success">Add to cart</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
